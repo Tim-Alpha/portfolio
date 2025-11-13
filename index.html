@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sachin Kinha — Portfolio</title>
+  <meta name="description" content="Portfolio of Sachin Kinha — Full Stack Dev. Node.js, React, Solana & backend focused." />
+
+  <!-- Simple CSS (single-file) -->
+  <style>
+    :root{
+      --bg:#0f1315;
+      --card:#121416;
+      --muted:#9aa0a6;
+      --accent:#1f6feb;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --maxw:1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #0b0d0e 0%, #111416 100%);
+      color:#e6eef3;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px 16px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+
+    .wrap{width:100%;max-width:var(--maxw);}
+
+    /* HERO */
+    .hero{
+      display:flex;
+      gap:36px;
+      align-items:center;
+      margin-bottom:40px;
+      padding:28px;
+      background:var(--card);
+      border-radius:16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    .hero .left{flex:0 0 220px}
+    .avatar{
+      width:220px;height:220px;border-radius:12px;
+      background:linear-gradient(180deg,#0b0f12,#0f1417);
+      display:flex;align-items:center;justify-content:center;overflow:hidden;
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero .right{flex:1}
+    .hero h1{margin:0;font-size:36px;letter-spacing:-0.02em}
+    .hero p.lead{margin:8px 0 18px;color:var(--muted);font-size:16px}
+    .btn{
+      display:inline-block;padding:10px 18px;border-radius:10px;background:var(--accent);
+      color:white;text-decoration:none;font-weight:600;
+    }
+
+    /* two column layout for content */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:28px;
+      margin-top:28px;
+    }
+
+    /* main column styles */
+    .card{background:var(--card);padding:20px;border-radius:12px}
+    h2{margin:0 0 10px;font-size:28px}
+    .about p{color:var(--muted);margin:0 0 12px}
+    .projects .project{
+      display:flex;gap:16px;align-items:flex-start;padding:14px;border-radius:10px;
+      background:var(--glass);margin-bottom:12px;border:1px solid rgba(255,255,255,0.02)
+    }
+    .proj-thumb{width:120px;height:70px;background:#090b0c;border-radius:8px;flex:0 0 120px}
+    .proj-info h3{margin:0;font-size:18px}
+    .proj-info p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .tags{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:rgba(255,255,255,0.04);padding:6px 10px;border-radius:8px;font-size:12px;color:var(--muted)}
+
+    /* sidebar */
+    .sidebar h3{color:#dbe7f2;margin-top:0}
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .skill{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:8px;color:var(--muted);font-weight:600;font-size:14px}
+
+    /* contact form (simple, not functional) */
+    .contact label{display:block;margin-bottom:6px;color:var(--muted);font-size:14px}
+    .contact input, .contact textarea{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(180deg,#0c0e0f,#0e1011);color:#e7eef3;font-size:14px;margin-bottom:12px;
+    }
+    .contact button{width:100%;padding:12px;border-radius:10px;border:0;background:var(--accent);color:white;font-weight:700}
+
+    footer{margin-top:28px; text-align:center;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .hero{flex-direction:column;align-items:flex-start}
+      .hero .left{width:100%}
+      .avatar{width:100%;height:260px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+      <div class="left">
+        <!-- Replace 'profile.jpg' with your profile image filename -->
+        <div class="avatar">
+          <img src="profile.jpg" alt="Sachin Kinha" id="avatar">
+        </div>
+      </div>
+      <div class="right">
+        <h1 id="name">Sachin Kinha</h1>
+        <p class="lead" id="tagline">Full Stack Web Developer — backend, Node.js, React, working with blockchain & Solana.</p>
+        <p style="color:var(--muted);margin:10px 0 18px" id="location">Haryana, Rewari</p>
+
+        <div style="display:flex;gap:10px">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn" href="#contact" style="background:transparent;border:1px solid rgba(255,255,255,0.06)">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <section class="grid">
+      <main>
+
+        <!-- ABOUT -->
+        <section class="card about">
+          <h2>About</h2>
+          <p>I'm a backend-focused full stack developer. I build performant APIs and services (Node.js, Express) and work with frontend stacks like React/Next. I also explore blockchain development (Solana) and scalable backend systems.</p>
+          <p style="font-size:14px;color:var(--muted)">Short summary assembled from your GitHub profile and links you provided.</p>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="card projects" id="projects" style="margin-top:18px">
+          <h2>Projects</h2>
+
+          <!-- Project 1 -->
+          <article class="project">
+            <div class="proj-thumb"></div>
+            <div class="proj-info">
+              <h3><a href="https://github.com/Tim-Alpha/video-recommendation-assignment" target="_blank" style="color:inherit;text-decoration:none">video-recommendation-assignment</a></h3>
+              <p>Recommendation / video processing assignment — includes backend and demo code (public repo).</p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Video</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project">
+            <div class="proj-thumb"></div>
+            <div class="proj-info">
+              <h3><a href="https://github.com/Tim-Alpha/Backend-Assignment" target="_blank" style="color:inherit;text-decoration:none">Backend-Assignment</a></h3>
+              <p>Backend assignment repo — Node/Express or related server-side work.</p>
+              <div class="tags">
+                <span class="tag">Node.js</span>
+                <span class="tag">API</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project">
+            <div class="proj-thumb"></div>
+            <div class="proj-info">
+              <h3><a href="https://github.com/Tim-Alpha/AWS-Lambda-Video-Processing" target="_blank" style="color:inherit;text-decoration:none">AWS-Lambda-Video-Processing</a></h3>
+              <p>Serverless video processing example (Lambda).</p>
+              <div class="tags"><span class="tag">AWS</span><span class="tag">Lambda</span></div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project">
+            <div class="proj-thumb"></div>
+            <div class="proj-info">
+              <h3><a href="https://github.com/Tim-Alpha/Event-Eclipse-Frontend" target="_blank" style="color:inherit;text-decoration:none">Event-Eclipse-Frontend</a></h3>
+              <p>Frontend project (React/Next style demo).</p>
+              <div class="tags"><span class="tag">React</span><span class="tag">Frontend</span></div>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project">
+            <div class="proj-thumb"></div>
+            <div class="proj-info">
+              <h3><a href="https://github.com/Tim-Alpha/AI-Video-and-Image-Generation-System-Assignment" target="_blank" style="color:inherit;text-decoration:none">AI-Video-and-Image-Generation-System-Assignment</a></h3>
+              <p>AI media generation assignment / research code.</p>
+              <div class="tags"><span class="tag">AI</span><span class="tag">ML</span></div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section class="card contact" id="contact" style="margin-top:18px">
+          <h2>Contact</h2>
+
+          <form onsubmit="event.preventDefault(); alert('This demo form is non-functional. Use the contact links below.');">
+            <label>Name</label>
+            <input type="text" placeholder="Your name" />
+
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" />
+
+            <label>Message</label>
+            <textarea rows="5" placeholder="Message..."></textarea>
+
+            <button type="submit">Send</button>
+          </form>
+
+          <div style="margin-top:14px;color:var(--muted);text-align:center">
+            <div style="margin-bottom:8px">Or contact me directly:</div>
+            <div style="display:flex;gap:12px;justify-content:center;align-items:center">
+              <a href="https://github.com/Tim-Alpha" target="_blank" style="color:inherit;text-decoration:none">GitHub</a>
+              <span style="color:var(--muted)">•</span>
+              <a href="https://www.linkedin.com/in/sachin-kinha-3b3041260/" target="_blank" style="color:inherit;text-decoration:none">LinkedIn</a>
+              <span style="color:var(--muted)">•</span>
+              <a href="https://t.me/SachinKinha" target="_blank" style="color:inherit;text-decoration:none">Telegram</a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="card">
+          <h3>Skills</h3>
+          <div class="skills">
+            <!-- Add / remove skill badges as needed -->
+            <div class="skill">Node.js</div>
+            <div class="skill">Express</div>
+            <div class="skill">React</div>
+            <div class="skill">Next.js</div>
+            <div class="skill">MongoDB</div>
+            <div class="skill">PostgreSQL</div>
+            <div class="skill">Docker</div>
+            <div class="skill">Redis</div>
+            <div class="skill">Solana</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Quick Links</h3>
+          <p style="margin:8px 0"><strong>GitHub:</strong><br><a href="https://github.com/Tim-Alpha" target="_blank">github.com/Tim-Alpha</a></p>
+          <p style="margin:8px 0"><strong>LinkedIn:</strong><br><a href="https://www.linkedin.com/in/sachin-kinha-3b3041260/" target="_blank">linkedin.com/in/sachin-kinha-3b3041260</a></p>
+          <p style="margin:8px 0"><strong>Telegram:</strong><br><a href="https://t.me/SachinKinha" target="_blank">@SachinKinha</a></p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      Built from data found on GitHub & links you supplied. Profile sources referenced in the developer notes.
+    </footer>
+  </div>
+
+  <!-- Minimal script to allow quick dynamic edits if needed -->
+  <script>
+    // Small convenience: if you want to quickly replace profile image from the browser
+    // drop an image named `profile.jpg` in the same folder.
+    // Also change name/tagline by editing the elements below.
+    // (No external JS frameworks — simple and portable.)
+    (function(){
+      // default values were taken from GitHub profile where available
+      document.getElementById('name').textContent = 'Sachin Kinha';
+      document.getElementById('location').textContent = 'Haryana, Rewari';
+    })();
+  </script>
+</body>
+</html>
